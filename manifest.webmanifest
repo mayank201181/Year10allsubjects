@@ -1,0 +1,14 @@
+{
+  "name": "Vanshika's Year 10 IGCSE Hub",
+  "short_name": "Year 10 Hub",
+  "description": "Vanshika's zero-login Year 10 IGCSE study launcher: Maths, Science (Triple & Combined), English Language & Literature, Computer Science, Spanish, Business, and Psychology.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

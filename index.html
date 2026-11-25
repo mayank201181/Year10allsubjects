@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanshika’s Year 10 IGCSE Hub — All Subjects</title>
+<meta name="description" content="Vanshika's zero-login Year 10 IGCSE study hub: Maths (4MA1), Triple &amp; Combined Science (4BI1/4CH1/4PH1/4SD0), English Language &amp; Literature (9270/4ET1), Computer Science (0478), Spanish (4SP0), Business (4BS1), and Psychology (0266).">
+<meta name="theme-color" content="#f4f1ea" id="metaTheme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Year 10 Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function initTheme() {
+  try {
+    const saved = localStorage.getItem("y10hub.theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+    const isDark = saved === "dark" || (saved !== "light" && prefersDark);
+    const meta = document.getElementById("metaTheme");
+    if (meta) meta.setAttribute("content", isDark ? "#14181d" : "#f4f1ea");
+  } catch {}
+})();
+</script>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --bg2: #ebe6da;
+  --card: #fffdf8;
+  --ink: #1b1f24;
+  --muted: #55606b;
+  --line: rgba(27, 31, 36, 0.10);
+  --shadow: 0 1px 2px rgba(27,31,36,.06), 0 8px 24px rgba(27,31,36,.07);
+  --shadow-hover: 0 2px 4px rgba(27,31,36,.08), 0 16px 36px rgba(27,31,36,.13);
+  --pill-live-bg: #e3f2e8; --pill-live-ink: #1b683a;
+  --pill-y10-bg: #e6effc; --pill-y10-ink: #1d4ed8;
+  --welcome-bg: linear-gradient(135deg, #f3f8ff 0%, #f5fbf6 55%, #fff8ef 100%);
+  --welcome-border: rgba(47, 111, 219, 0.22);
+  --welcome-accent: #2558b8;
+  --badge-bg: rgba(27, 31, 36, 0.055);
+  --note-bg: rgba(31, 138, 91, 0.08);
+  --note-border: rgba(31, 138, 91, 0.24);
+  --accent-mix: 100%;
+  --accent-bg-mix: 14%;
+  --spec-bg-mix: 11%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181d; --bg2: #1a1f26; --card: #1f252d; --ink: #eef0f3; --muted: #a4aeb8;
+    --line: rgba(255,255,255,.09);
+    --shadow: 0 1px 2px rgba(0,0,0,.32), 0 8px 24px rgba(0,0,0,.26);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,.38), 0 16px 36px rgba(0,0,0,.38);
+    --pill-live-bg: #183a27; --pill-live-ink: #8fe0ad;
+    --pill-y10-bg: #1a2d4c; --pill-y10-ink: #93c5fd;
+    --welcome-bg: linear-gradient(135deg, #1a2433 0%, #192923 55%, #29231b 100%);
+    --welcome-border: rgba(147, 197, 253, 0.24);
+    --welcome-accent: #93c5fd;
+    --badge-bg: rgba(255, 255, 255, 0.075);
+    --note-bg: rgba(143, 224, 173, 0.10);
+    --note-border: rgba(143, 224, 173, 0.28);
+    --accent-mix: 64%;
+    --accent-bg-mix: 20%;
+    --spec-bg-mix: 18%;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181d; --bg2: #1a1f26; --card: #1f252d; --ink: #eef0f3; --muted: #a4aeb8;
+  --line: rgba(255,255,255,.09);
+  --shadow: 0 1px 2px rgba(0,0,0,.32), 0 8px 24px rgba(0,0,0,.26);
+  --shadow-hover: 0 2px 4px rgba(0,0,0,.38), 0 16px 36px rgba(0,0,0,.38);
+  --pill-live-bg: #183a27; --pill-live-ink: #8fe0ad;
+  --pill-y10-bg: #1a2d4c; --pill-y10-ink: #93c5fd;
+  --welcome-bg: linear-gradient(135deg, #1a2433 0%, #192923 55%, #29231b 100%);
+  --welcome-border: rgba(147, 197, 253, 0.24);
+  --welcome-accent: #93c5fd;
+  --badge-bg: rgba(255, 255, 255, 0.075);
+  --note-bg: rgba(143, 224, 173, 0.10);
+  --note-border: rgba(143, 224, 173, 0.28);
+  --accent-mix: 64%;
+  --accent-bg-mix: 20%;
+  --spec-bg-mix: 18%;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: max(26px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(60px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+header { margin: 6px 0 26px; }
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.eyebrow-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eyebrow {
+  font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.zero-pill {
+  font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: var(--pill-live-bg); color: var(--pill-live-ink); letter-spacing: .02em;
+}
+.y10-pill {
+  font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  background: var(--pill-y10-bg); color: var(--pill-y10-ink); letter-spacing: .02em;
+}
+.actions { display: flex; align-items: center; gap: 8px; }
+.chip-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .8rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.chip-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.chip-btn:focus-visible { outline: 3px solid #2f6fdb; outline-offset: 2px; }
+.chip-btn[hidden] { display: none; }
+
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.05rem, 6.2vw, 3.25rem);
+  line-height: 1.04; letter-spacing: -.025em;
+  margin: 0 0 10px;
+}
+.lede {
+  color: var(--muted); font-size: 1.01rem; line-height: 1.58; margin: 0; max-width: 46rem;
+}
+
+.welcome-banner {
+  position: relative;
+  margin-top: 18px;
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: var(--welcome-bg);
+  border: 1px solid var(--welcome-border);
+  box-shadow: var(--shadow);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 14px;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, #2f6fdb, #1f8a5b, #b0413e, #0e7c86, #d98a00, #7a4fb3, #c23b6e);
+}
+.welcome-banner[hidden] { display: none; }
+.welcome-content { flex: 1 1 260px; min-width: 0; }
+.welcome-title {
+  margin: 0 0 6px; font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.welcome-tag {
+  font-family: "Manrope", sans-serif; font-size: .7rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--welcome-accent) 15%, transparent);
+  color: var(--welcome-accent);
+}
+.welcome-text { margin: 0; font-size: .92rem; line-height: 1.58; color: var(--muted); }
+.welcome-text strong { color: var(--ink); }
+.welcome-text code {
+  font-family: inherit; font-weight: 700; font-size: .84rem;
+  padding: 1px 5px; border-radius: 5px; background: var(--badge-bg); color: var(--ink);
+}
+.welcome-close {
+  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  border-radius: 10px; padding: 6px 11px; font: inherit; font-size: .76rem; font-weight: 700;
+  cursor: pointer; flex: none; white-space: nowrap;
+}
+.welcome-close:hover { color: var(--ink); }
+.welcome-close:focus-visible { outline: 3px solid var(--welcome-accent); outline-offset: 2px; }
+
+.continue-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.continue {
+  display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 15px 10px 13px; border-radius: 12px; background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  color: var(--ink); text-decoration: none; font-weight: 700; font-size: .94rem; max-width: 100%;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.continue:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.continue:focus-visible { outline: 3px solid #2f6fdb; outline-offset: 2px; }
+.continue.show { display: inline-flex; }
+.continue .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.continue small { color: var(--muted); font-weight: 500; }
+
+h2 {
+  font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 34px 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+h2 span.subcount { font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: .82rem; }
+
+.grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.card {
+  position: relative; display: flex; gap: 14px; align-items: flex-start;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 18px 18px 16px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+  min-height: 162px;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent);
+}
+a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+a.card:active { transform: translateY(0); }
+a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.glyph {
+  flex: none; width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.48rem; font-weight: 700;
+  background: color-mix(in srgb, var(--accent) var(--accent-bg-mix), transparent);
+  color: color-mix(in srgb, var(--accent) var(--accent-mix), #ffffff);
+  font-family: "Fraunces", Georgia, serif;
+}
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.22; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.spec-board {
+  display: inline-block;
+  font-size: .73rem; font-weight: 700;
+  color: color-mix(in srgb, var(--accent) var(--accent-mix), #ffffff);
+  background: color-mix(in srgb, var(--accent) var(--spec-bg-mix), transparent);
+  padding: 2px 8px; border-radius: 6px; width: fit-content;
+}
+.y10-count {
+  display: inline-block;
+  font-size: .72rem; font-weight: 800;
+  color: var(--pill-y10-ink); background: var(--pill-y10-bg);
+  padding: 2px 8px; border-radius: 6px; width: fit-content;
+}
+.card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.48; }
+.pathway-note {
+  margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+  background: var(--note-bg); border: 1px solid var(--note-border);
+  font-size: .79rem; line-height: 1.44; color: var(--ink);
+}
+.pathway-note strong { font-weight: 800; }
+.pill {
+  flex: none; font-size: .69rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 999px;
+}
+.pill.live { background: var(--pill-live-bg); color: var(--pill-live-ink); }
+.meta {
+  margin-top: auto; padding-top: 11px; font-size: .76rem; color: var(--muted);
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.meta .opened-label { font-weight: 600; }
+.meta .host { opacity: .82; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .73rem; }
+
+.quick-jump {
+  margin-top: 14px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.quick-jump-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.cram-label {
+  font-size: .77rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted);
+}
+.quick-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.quick-tab {
+  appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+  border-radius: 999px; padding: 5px 11px; font: inherit; font-size: .76rem; font-weight: 700;
+  cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.quick-tab:hover { color: var(--ink); }
+.quick-tab[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: transparent; }
+.quick-tab:focus-visible { outline: 3px solid #2f6fdb; outline-offset: 2px; }
+.cram-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cram-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: .8rem; font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.cram-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--accent); }
+.cram-pill:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cram-pill .cram-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.cram-pill .ep-meta { font-size: .72rem; font-weight: 600; color: var(--muted); }
+
+.playlist-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+}
+.pl-card {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.pl-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+.pl-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pl-subj { font-size: .8rem; font-weight: 800; color: color-mix(in srgb, var(--accent) var(--accent-mix), #ffffff); }
+.pl-count { font-size: .72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--pill-y10-bg); color: var(--pill-y10-ink); }
+.pl-show { font-size: .95rem; font-weight: 800; margin: 0; }
+.pl-order { font-size: .79rem; line-height: 1.44; color: var(--muted); margin: 0; }
+
+.quickstart-grid {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+.qs-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 15px 16px; box-shadow: var(--shadow);
+}
+.qs-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: .95rem; font-weight: 800; color: var(--ink); }
+.qs-card p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.qs-card code {
+  font-family: inherit; font-weight: 700; font-size: .82rem;
+  padding: 1px 5px; border-radius: 5px; background: var(--badge-bg); color: var(--ink);
+}
+
+.save {
+  margin-top: 32px; padding: 18px 20px; border-radius: 16px; border: 1px dashed var(--line);
+  background: var(--bg2); font-size: .9rem; line-height: 1.58; color: var(--muted);
+}
+.save strong { color: var(--ink); }
+.save ul { margin: 8px 0 0; padding-left: 18px; }
+.save li + li { margin-top: 4px; }
+footer {
+  margin-top: 28px; font-size: .79rem; color: var(--muted); text-align: center; line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-bar">
+      <div class="eyebrow-row">
+        <p class="eyebrow" id="greeting">Good morning, Vanshika</p>
+        <span class="y10-pill">IGCSE Year 1 · 2027–2029</span>
+        <span class="zero-pill">Zero Login · Auto-Saved</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="chip-btn" id="welcomeShowBtn" aria-controls="welcomeBanner" aria-expanded="false" hidden>
+          ✨ Year 10 Guide
+        </button>
+        <button type="button" class="chip-btn" id="themeToggle" aria-label="Switch colour theme">
+          <span id="themeIcon" aria-hidden="true">🌗</span> <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+
+    <h1>Vanshika’s Year 10 IGCSE Hub</h1>
+    <p class="lede">All 7 of your IGCSE subject dashboards pre-filtered to Year 10 — showing your 48 Year 10 topics first while keeping all 34 Year 11 topics softly dimmed and unlocked below whenever you want to look ahead.</p>
+
+    <section class="welcome-banner" id="welcomeBanner" aria-label="How Year 10 mode works">
+      <div class="welcome-content">
+        <p class="welcome-title">
+          🎯 Built for Year 10 — Zero Content Duplication
+          <span class="welcome-tag">?year=10 Mode</span>
+        </p>
+        <p class="welcome-text">
+          IGCSE is a two-year course, so every link below opens the full IGCSE dashboard with <code>?year=10</code> active: <strong>Year 10 topics and sitcom episodes appear first</strong>, and Year 11-only topics stay visibly greyed out below (never hidden or locked) in case a teacher teaches a unit early. Tap <strong>Show all equally</strong> inside any app at any time to view the full two-year course side by side.
+        </p>
+      </div>
+      <button type="button" class="welcome-close" id="welcomeHideBtn" aria-controls="welcomeBanner" aria-expanded="true">
+        Hide note
+      </button>
+    </section>
+
+    <div class="continue-row">
+      <a class="continue" id="continue" href="#"></a>
+    </div>
+  </header>
+
+  <main>
+  <h2>
+    <span>Year 10 IGCSE Subjects</span>
+    <span class="subcount" id="liveCount">7 subjects · 48 Year 10 topics first</span>
+  </h2>
+  <div class="grid" id="subjects"></div>
+
+  <h2>
+    <span>📺 Year 10 Sitcom Playlists</span>
+    <span class="subcount">48 Year 10 episodes queued first across all 7 shows</span>
+  </h2>
+  <div class="playlist-grid" id="playlists"></div>
+
+  <h2><span>⚡ 1-Tap Year 10 Shortcuts</span></h2>
+  <div class="quick-jump" aria-label="1-tap Year 10 subject quick-jump shortcuts">
+    <div class="quick-jump-head">
+      <span class="cram-label" id="quickJumpHeading">📺 1-Tap Year 10 Sitcom Playlists</span>
+      <div class="quick-tabs" role="group" aria-label="Choose shortcut destination">
+        <button type="button" class="quick-tab" data-mode="episodes" aria-pressed="true">📺 Sitcoms</button>
+        <button type="button" class="quick-tab" data-mode="cram" aria-pressed="false">⚡ Exam Cram</button>
+        <button type="button" class="quick-tab" data-mode="topics" aria-pressed="false">📚 All Topics</button>
+        <button type="button" class="quick-tab" data-mode="exam" aria-pressed="false">📝 Mock Exams</button>
+      </div>
+    </div>
+    <div class="cram-strip" id="cramLinks" aria-label="Direct Year 10 subject shortcut links"></div>
+  </div>
+
+  <h2><span>🧭 Year 10 Study Quick-Start</span></h2>
+  <div class="quickstart-grid" id="quickstart">
+    <div class="qs-card">
+      <p class="qs-head">🎯 Year 10 First, Nothing Locked</p>
+      <p>Every subject opens with <code>?year=10</code> active so your Year 10 scheme-of-work units sit at the top. Year 11 units remain softly dimmed below — still 100% clickable.</p>
+    </div>
+    <div class="qs-card">
+      <p class="qs-head">📺 Reordered Sitcom Playlists</p>
+      <p>Every playlist above opens the existing IGCSE sitcom hub in <strong>Year 10 topic order</strong> with binge auto-play, examiner trap roasts, and 3 interactive pause challenges per episode.</p>
+    </div>
+    <div class="qs-card">
+      <p class="qs-head">⚡ Custom Unit-Test Cram</p>
+      <p>Have a Year 10 topic test coming up? Open <code>/cram?year=10</code>, tick just the 1–3 topics in your test, and get instant <strong>Never Write ❌ → Write Instead ✅</strong> notes.</p>
+    </div>
+    <div class="qs-card">
+      <p class="qs-head">💾 Zero Login &amp; iPad Auto-Save</p>
+      <p>Every dashboard boots straight into study mode with zero login. Stars, streaks, spaced reviews, and written drafts save automatically on your iPad or laptop.</p>
+    </div>
+  </div>
+
+  <div class="save">
+    <strong>📱 Keep this hub one tap away on your iPad</strong>
+    <ul>
+      <li><strong>iPad / iPhone (Safari):</strong> tap the <strong>Share</strong> icon (square with upward arrow), then choose <em>Add to Home Screen</em> to install the <strong>Y10</strong> app icon full-screen.</li>
+      <li><strong>Mac / Windows Laptop:</strong> press <strong>⌘+D</strong> (Mac) or <strong>Ctrl+D</strong> (Windows) to pin it to your Favorites bar.</li>
+      <li><strong>Same Two-Year IGCSE Apps:</strong> Your progress carries seamlessly into Year 11 — no content duplicated and nothing lost when you move up.</li>
+    </ul>
+  </div>
+  </main>
+
+  <footer id="footerStatus">Made for Vanshika · Year 10 IGCSE Study Hub · Tanglin Trust School (Cohort 2027–2029)</footer>
+</div>
+
+<script>
+// ---- Year 10 IGCSE Subject Dashboards (deep-linked with ?year=10) ----
+const SUBJECTS = [
+  {
+    id: "maths",
+    shortLabel: "Maths",
+    name: "Maths (4MA1 Higher)",
+    board: "Pearson Edexcel · 4MA1 Higher",
+    glyph: "∑",
+    accent: "#2f6fdb",
+    url: "https://year11mathsnew.vercel.app",
+    y10Topics: 4,
+    totalTopics: 8,
+    showName: "Grade Nine Or Bust",
+    y10Order: "Quadratics & Proof → Bounds/Indices/Surds → 3D Mensuration & Circles → Equations & Inequalities",
+    blurb: "Tanglin Higher Units 1–5 first (Quadratics, Bounds & Surds, Mensuration & Circles, Equations & Inequalities) — plus Units 6–11 & Calculus unlocked below."
+  },
+  {
+    id: "science",
+    shortLabel: "Science",
+    name: "Science — Biology, Chemistry & Physics",
+    board: "Edexcel 4BI1 · 4CH1 · 4PH1 · Combined 4SD0",
+    glyph: "⚗",
+    accent: "#1f8a5b",
+    url: "https://y11science.vercel.app",
+    examPath: "/exams",
+    y10Topics: 22,
+    totalTopics: 37,
+    showName: "Science Sitcom & Body Corporate",
+    y10Order: "Biology (9 Y10) → Chemistry (7 Y10) → Physics (6 Y10), followed by 15 Year 11 episodes",
+    blurb: "22 Year 10 topics first across Biology (Cells to Respiration), Chemistry (Particles to Metals) & Physics (Motion to Electricity), with all 15 Year 11 topics unlocked below.",
+    note: "Combined Award note: Tanglin confirms Triple Award (4BI1/4CH1/4PH1) vs Combined Award (4SD0) during IGCSE, so all Biology, Chemistry & Physics topics stay visible."
+  },
+  {
+    id: "english",
+    shortLabel: "English",
+    name: "English Language & Literature (9270 · 4ET1)",
+    board: "OxfordAQA 9270 · Pearson Edexcel 4ET1",
+    glyph: "Aa",
+    accent: "#b0413e",
+    url: "https://year11english.vercel.app",
+    y10Topics: 4,
+    totalTopics: 8,
+    showName: "Totally Literary",
+    y10Order: "Lang P1A Close Reading → Lang P1B Composition → Of Mice and Men → An Inspector Calls",
+    blurb: "Paper 1 Close Reading & Composition plus Modern Prose (Of Mice and Men) and Modern Drama (An Inspector Calls) first — Macbeth, Poetry & Paper 2 unlocked below."
+  },
+  {
+    id: "cs",
+    shortLabel: "Computer Science",
+    name: "Computer Science (0478)",
+    board: "Cambridge IGCSE · 0478",
+    glyph: "⌘",
+    accent: "#0e7c86",
+    url: "https://year11cs.vercel.app",
+    y10Topics: 6,
+    totalTopics: 8,
+    showName: "Runtime Error / Totally Raotional",
+    y10Order: "Number Systems → Media & Compression → Transmission → CPU/Hardware → Logic Gates → Algorithms & Trace Tables",
+    blurb: "6 Year 10 units first (Number Systems, Media, Transmission, Hardware, Logic Gates & Algorithms/Trace Tables) — Software/Security/AI & Python Arrays/SQL unlocked below."
+  },
+  {
+    id: "spanish",
+    shortLabel: "Spanish",
+    name: "Spanish (4SP0)",
+    board: "Pearson Edexcel · 4SP0",
+    glyph: "ñ",
+    accent: "#d98a00",
+    url: "https://year11spanish.vercel.app",
+    y10Topics: 4,
+    totalTopics: 7,
+    showName: "¡Qué Caos! / ¡Rumbo al Nueve!",
+    y10Order: "Home & Abroad → Personal Life & Relationships → Social, Fitness & Health → 6 Indicative Tenses",
+    blurb: "Areas A, C & E plus 6-Tense Mastery first, with 868 audio vocab items (🔊/🐢) & accent keypad drills — Area B, Area D & Subjunctive unlocked below."
+  },
+  {
+    id: "business",
+    shortLabel: "Business",
+    name: "Business (4BS1)",
+    board: "Pearson Edexcel · 4BS1 (9–1)",
+    glyph: "📊",
+    accent: "#7a4fb3",
+    url: "https://year11business.vercel.app",
+    y10Topics: 4,
+    totalTopics: 7,
+    showName: "Boardroom Bananas",
+    y10Order: "Business Activity → Location & External Factors → People & Recruitment → Motivation & Organisation",
+    blurb: "Sections 1 & 2 first (Objectives, Ownership, External Factors, Communication, Recruitment & Motivation) — Finance, Accounts/Ratios & Marketing/Operations unlocked below."
+  },
+  {
+    id: "psychology",
+    shortLabel: "Psychology",
+    name: "Psychology (0266)",
+    board: "Cambridge IGCSE · 0266",
+    glyph: "Ψ",
+    accent: "#c23b6e",
+    url: "https://year11psychology.vercel.app",
+    y10Topics: 4,
+    totalTopics: 7,
+    showName: "Mind Games: CIE 0266",
+    y10Order: "Research Methods (Experimental) → Memory & Forgetting → Sleep & Dreams → Prosocial Behaviour",
+    blurb: "Paper 1 topics first (Research Methods, Memory, Sleep & Dreams, Prosocial Behaviour) — Paper 2 (Visual Perception, Motivation & Language) unlocked below."
+  }
+];
+// ------------------------------------------
+
+const KEY = "y10hub.lastOpened";
+const WELCOME_KEY = "y10hub.welcomeHidden";
+const THEME_KEY = "y10hub.theme";
+
+function y10Url(base, subpath = "") {
+  const clean = base.replace(/\/$/, "");
+  const p = subpath ? (subpath.startsWith("/") ? subpath : "/" + subpath) : "/";
+  return clean + p + "?year=10";
+}
+
+function readStore() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } }
+function writeStore(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} }
+function ago(ts) {
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60);
+  if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+  const d = Math.round(h / 24);
+  if (d === 1) return "yesterday";
+  if (d < 30) return d + " days ago";
+  return new Date(ts).toLocaleDateString();
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+const store = readStore();
+
+const QUICK_MODES = {
+  episodes: { heading: "📺 1-Tap Year 10 Sitcom Playlists", suffix: "Sitcoms", pathFor: () => "/episodes" },
+  cram: { heading: "⚡ 1-Tap Year 10 Exam Cram", suffix: "Cram", pathFor: () => "/cram" },
+  topics: { heading: "📚 1-Tap Year 10 Topics", suffix: "Topics", pathFor: () => "/topics" },
+  exam: { heading: "📝 1-Tap IGCSE Mock Exams", suffix: "Mocks", pathFor: s => s.examPath || "/exam" },
+};
+let quickMode = "episodes";
+
+function renderQuickJump() {
+  const cramEl = document.getElementById("cramLinks");
+  const headingEl = document.getElementById("quickJumpHeading");
+  const cfg = QUICK_MODES[quickMode] || QUICK_MODES.episodes;
+  if (headingEl) headingEl.textContent = cfg.heading;
+  cramEl.innerHTML = SUBJECTS.map(s => {
+    const targetUrl = y10Url(s.url, cfg.pathFor(s));
+    const badge = quickMode === "episodes" ? `<span class="ep-meta">(${s.y10Topics} Y10)</span>` : "";
+    return `<a class="cram-pill" style="--accent:${s.accent}" href="${esc(targetUrl)}" data-id="${s.id}"><span class="cram-dot"></span>${esc(s.shortLabel)} ${cfg.suffix}${badge}</a>`;
+  }).join("");
+  document.querySelectorAll(".quick-tab").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.mode === quickMode));
+  });
+}
+
+function renderPlaylists() {
+  const el = document.getElementById("playlists");
+  el.innerHTML = SUBJECTS.map(s => {
+    const href = y10Url(s.url, "/episodes");
+    return `<a class="pl-card" style="--accent:${s.accent}" href="${esc(href)}" data-id="${s.id}">
+      <div class="pl-top">
+        <span class="pl-subj">${esc(s.shortLabel)}</span>
+        <span class="pl-count">${s.y10Topics} Y10 first · ${s.totalTopics} total</span>
+      </div>
+      <p class="pl-show">📺 ${esc(s.showName)}</p>
+      <p class="pl-order">${esc(s.y10Order)}</p>
+    </a>`;
+  }).join("");
+}
+
+function render() {
+  const grid = document.getElementById("subjects");
+  const totalY10 = SUBJECTS.reduce((sum, s) => sum + s.y10Topics, 0);
+  document.getElementById("liveCount").textContent = `${SUBJECTS.length} subjects · ${totalY10} Year 10 topics first`;
+
+  grid.innerHTML = SUBJECTS.map(s => {
+    const href = y10Url(s.url);
+    const opened = store[s.id];
+    const host = s.url.replace(/^https?:\/\//, "").replace(/\/$/, "") + "/?year=10";
+    const noteHtml = s.note ? `<div class="pathway-note"><strong>Combined Award:</strong> ${esc(s.note.replace(/^Combined Award note:\s*/i, ""))}</div>` : "";
+    return `<a class="card" style="--accent:${s.accent}" href="${esc(href)}" data-id="${s.id}">
+      <div class="glyph" aria-hidden="true">${esc(s.glyph)}</div>
+      <div class="body">
+        <div class="title-row">
+          <h3>${esc(s.name)}</h3>
+          <span class="pill live">Year 10</span>
+        </div>
+        <div class="badge-row">
+          <span class="spec-board">${esc(s.board)}</span>
+          <span class="y10-count">${s.y10Topics} Year 10 · ${s.totalTopics} total</span>
+        </div>
+        <p>${esc(s.blurb)}</p>
+        ${noteHtml}
+        <div class="meta">
+          <span class="opened-label">${opened ? "Last opened " + ago(opened) : "Year 10 first · Zero login"}</span>
+          <span class="host">${esc(host)}</span>
+        </div>
+      </div>
+    </a>`;
+  }).join("");
+
+  renderPlaylists();
+  renderQuickJump();
+
+  const last = Object.entries(store)
+    .filter(([id]) => SUBJECTS.some(s => s.id === id))
+    .sort((a, b) => b[1] - a[1])[0];
+  const cont = document.getElementById("continue");
+  if (last) {
+    const s = SUBJECTS.find(x => x.id === last[0]);
+    cont.href = y10Url(s.url);
+    cont.dataset.id = s.id;
+    cont.innerHTML = `<span class="dot" style="background:${s.accent}"></span>Continue where you left off: ${esc(s.name)} <small>· ${ago(last[1])} →</small>`;
+    cont.classList.add("show");
+  } else {
+    cont.classList.remove("show");
+  }
+}
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".quick-tab");
+  if (tab && tab.dataset.mode && QUICK_MODES[tab.dataset.mode]) {
+    quickMode = tab.dataset.mode;
+    renderQuickJump();
+    return;
+  }
+  const a = e.target.closest("a[data-id]");
+  if (!a) return;
+  const id = a.dataset.id;
+  store[id] = Date.now();
+  writeStore(store);
+});
+
+function updateGreeting() {
+  const h = new Date().getHours();
+  const part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  document.getElementById("greeting").textContent = part + ", Vanshika";
+}
+updateGreeting();
+
+(function setupWelcomeBanner() {
+  const banner = document.getElementById("welcomeBanner");
+  const hideBtn = document.getElementById("welcomeHideBtn");
+  const showBtn = document.getElementById("welcomeShowBtn");
+  function sync(hidden) {
+    banner.hidden = hidden;
+    showBtn.hidden = !hidden;
+    hideBtn.setAttribute("aria-expanded", String(!hidden));
+    showBtn.setAttribute("aria-expanded", String(!hidden));
+  }
+  let hidden = false;
+  try { hidden = localStorage.getItem(WELCOME_KEY) === "1"; } catch {}
+  sync(hidden);
+  hideBtn.addEventListener("click", () => {
+    try { localStorage.setItem(WELCOME_KEY, "1"); } catch {}
+    sync(true);
+  });
+  showBtn.addEventListener("click", () => {
+    try { localStorage.removeItem(WELCOME_KEY); } catch {}
+    sync(false);
+  });
+})();
+
+(function setupThemeToggle() {
+  const btn = document.getElementById("themeToggle");
+  const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
+  const metaTheme = document.getElementById("metaTheme");
+  function effectiveDark() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function updateUI() {
+    const dark = effectiveDark();
+    icon.textContent = dark ? "☀️" : "🌙";
+    label.textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Switch to light colour theme" : "Switch to dark colour theme");
+    if (metaTheme) metaTheme.setAttribute("content", dark ? "#14181d" : "#f4f1ea");
+  }
+  btn.addEventListener("click", () => {
+    const next = effectiveDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+    updateUI();
+  });
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateUI);
+  }
+  updateUI();
+})();
+
+render();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    updateGreeting();
+    render();
+  }
+});
+</script>
+</body>
+</html>
