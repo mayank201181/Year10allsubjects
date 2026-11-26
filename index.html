@@ -215,7 +215,7 @@ h2 span.subcount { font-weight: 600; letter-spacing: .02em; text-transform: none
 .card {
   position: relative; display: flex; gap: 14px; align-items: flex-start;
   background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-  padding: 18px 18px 16px; text-decoration: none; color: inherit;
+  padding: 18px 18px 16px; color: inherit;
   box-shadow: var(--shadow); overflow: hidden;
   transition: transform .18s ease, box-shadow .18s ease;
   min-height: 162px;
@@ -223,9 +223,35 @@ h2 span.subcount { font-weight: 600; letter-spacing: .02em; text-transform: none
 .card::before {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent);
 }
-a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-a.card:active { transform: translateY(0); }
-a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { color: color-mix(in srgb, var(--accent) var(--accent-mix), #ffffff); text-decoration: underline; }
+.card h3 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.card-links {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px;
+}
+.card-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 8px; font-size: .77rem; font-weight: 700;
+  background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+  text-decoration: none;
+  transition: transform .14s ease, border-color .14s ease, background-color .14s ease;
+}
+.card-link:hover { transform: translateY(-1px); border-color: var(--accent); }
+.card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-link.primary {
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  color: color-mix(in srgb, var(--accent) var(--accent-mix), #ffffff);
+}
+.card-link.yt {
+  background: color-mix(in srgb, #dc2626 9%, var(--card));
+  border-color: color-mix(in srgb, #dc2626 26%, var(--line));
+}
+.card-link.yt:hover { border-color: #dc2626; }
+.card-link.pending {
+  opacity: .68; cursor: default; border-style: dashed;
+}
 .glyph {
   flex: none; width: 52px; height: 52px; border-radius: 14px;
   display: grid; place-items: center; font-size: 1.48rem; font-weight: 700;
@@ -458,7 +484,7 @@ footer {
 </div>
 
 <script>
-// ---- Year 10 IGCSE Subject Dashboards (deep-linked with ?year=10) ----
+// ---- Year 10 IGCSE Subject Dashboards (deep-linked with ?year=10 + Year 11 YouTube playlists) ----
 const SUBJECTS = [
   {
     id: "maths",
@@ -468,6 +494,8 @@ const SUBJECTS = [
     glyph: "∑",
     accent: "#2f6fdb",
     url: "https://year11mathsnew.vercel.app",
+    ytSitcoms: "PLKRKBfYYTbCs",
+    ytShorts: "PLa8IZRCD5Wr8",
     y10Topics: 4,
     totalTopics: 8,
     showName: "Grade Nine Or Bust",
@@ -482,6 +510,9 @@ const SUBJECTS = [
     glyph: "⚗",
     accent: "#1f8a5b",
     url: "https://y11science.vercel.app",
+    ytSitcoms: "PLdwoNRqgJlto",
+    ytShorts: "",
+    ytShortsNote: "",
     examPath: "/exams",
     y10Topics: 22,
     totalTopics: 37,
@@ -498,6 +529,8 @@ const SUBJECTS = [
     glyph: "Aa",
     accent: "#b0413e",
     url: "https://year11english.vercel.app",
+    ytSitcoms: "PLR1X3AFa6y60",
+    ytShorts: "PLMxaY_4She0A",
     y10Topics: 4,
     totalTopics: 8,
     showName: "Totally Literary",
@@ -512,6 +545,8 @@ const SUBJECTS = [
     glyph: "⌘",
     accent: "#0e7c86",
     url: "https://year11cs.vercel.app",
+    ytSitcoms: "PLW4-Do_VXQyg",
+    ytShorts: "PLdKIvGAZWd_k",
     y10Topics: 6,
     totalTopics: 8,
     showName: "Runtime Error / Totally Raotional",
@@ -526,6 +561,8 @@ const SUBJECTS = [
     glyph: "ñ",
     accent: "#d98a00",
     url: "https://year11spanish.vercel.app",
+    ytSitcoms: "PLRVvkkuWzq-o",
+    ytShorts: "PLQXtbHJUC688",
     y10Topics: 4,
     totalTopics: 7,
     showName: "¡Qué Caos! / ¡Rumbo al Nueve!",
@@ -540,6 +577,8 @@ const SUBJECTS = [
     glyph: "📊",
     accent: "#7a4fb3",
     url: "https://year11business.vercel.app",
+    ytSitcoms: "PLRPYL3X2NkPI",
+    ytShorts: "PLO2aA5eBnxM0",
     y10Topics: 4,
     totalTopics: 7,
     showName: "Boardroom Bananas",
@@ -554,6 +593,9 @@ const SUBJECTS = [
     glyph: "Ψ",
     accent: "#c23b6e",
     url: "https://year11psychology.vercel.app",
+    ytSitcoms: "PLaFmEN5OdBLg",
+    ytShorts: "",
+    ytShortsNote: "Shorts playlist auto-creates on upload",
     y10Topics: 4,
     totalTopics: 7,
     showName: "Mind Games: CIE 0266",
@@ -638,11 +680,19 @@ function render() {
     const opened = store[s.id];
     const host = s.url.replace(/^https?:\/\//, "").replace(/\/$/, "") + "/?year=10";
     const noteHtml = s.note ? `<div class="pathway-note"><strong>Combined Award:</strong> ${esc(s.note.replace(/^Combined Award note:\s*/i, ""))}</div>` : "";
-    return `<a class="card" style="--accent:${s.accent}" href="${esc(href)}" data-id="${s.id}">
+    const ytSitcomUrl = s.ytSitcoms ? `https://www.youtube.com/playlist?list=${encodeURIComponent(s.ytSitcoms)}` : "";
+    const ytShortUrl = s.ytShorts ? `https://www.youtube.com/playlist?list=${encodeURIComponent(s.ytShorts)}` : "";
+    const sitcomBtn = ytSitcomUrl
+      ? `<a class="card-link yt" href="${esc(ytSitcomUrl)}" target="_blank" rel="noopener noreferrer" data-id="${s.id}" aria-label="${esc(s.shortLabel)} Sitcoms YouTube playlist">▶ Sitcoms</a>`
+      : "";
+    const shortBtn = ytShortUrl
+      ? `<a class="card-link yt" href="${esc(ytShortUrl)}" target="_blank" rel="noopener noreferrer" data-id="${s.id}" aria-label="${esc(s.shortLabel)} Shorts YouTube playlist">⚡ Shorts</a>`
+      : (s.ytShortsNote ? `<span class="card-link pending" title="${esc(s.ytShortsNote)}">⚡ Shorts (soon)</span>` : "");
+    return `<article class="card" style="--accent:${s.accent}" data-subject="${s.id}">
       <div class="glyph" aria-hidden="true">${esc(s.glyph)}</div>
       <div class="body">
         <div class="title-row">
-          <h3>${esc(s.name)}</h3>
+          <h3><a href="${esc(href)}" data-id="${s.id}">${esc(s.name)}</a></h3>
           <span class="pill live">Year 10</span>
         </div>
         <div class="badge-row">
@@ -651,12 +701,17 @@ function render() {
         </div>
         <p>${esc(s.blurb)}</p>
         ${noteHtml}
+        <div class="card-links" aria-label="${esc(s.shortLabel)} study app and YouTube playlists">
+          <a class="card-link primary" href="${esc(href)}" data-id="${s.id}">📘 Year 10 App</a>
+          ${sitcomBtn}
+          ${shortBtn}
+        </div>
         <div class="meta">
           <span class="opened-label">${opened ? "Last opened " + ago(opened) : "Year 10 first · Zero login"}</span>
           <span class="host">${esc(host)}</span>
         </div>
       </div>
-    </a>`;
+    </article>`;
   }).join("");
 
   renderPlaylists();
