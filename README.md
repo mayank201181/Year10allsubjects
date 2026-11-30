@@ -1,6 +1,6 @@
-# Vanshika's Year 10 IGCSE Hub (`Year10allsubjects`)
+# Year 10 IGCSE Hub (`Year10allsubjects`)
 
-Static zero-login PWA launcher for Vanshika's 7 Year 10 IGCSE subjects (Tanglin Trust School, Cohort 2027–2029).
+Static zero-login PWA launcher for the 7 Year 10 IGCSE subjects (Tanglin Trust School, Cohort 2027–2029).
 
 IGCSE is a two-year course, so this hub **reuses all 7 existing Year 11 subject apps without duplicating content** by deep-linking every dashboard, sitcom playlist, cram sheet, and mock exam with `?year=10` (showing 48 Year 10 topics first while keeping all 34 Year 11 topics softly dimmed and unlocked below).
 
