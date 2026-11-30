@@ -1,7 +1,7 @@
 {
-  "name": "Vanshika's Year 10 IGCSE Hub",
+  "name": "Year 10 IGCSE Hub",
   "short_name": "Year 10 Hub",
-  "description": "Vanshika's zero-login Year 10 IGCSE study launcher: Maths, Science (Triple & Combined), English Language & Literature, Computer Science, Spanish, Business, and Psychology.",
+  "description": "Zero-login Year 10 IGCSE study launcher: Maths, Science (Triple & Combined), English Language & Literature, Computer Science, Spanish, Business, and Psychology.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f1ea",
